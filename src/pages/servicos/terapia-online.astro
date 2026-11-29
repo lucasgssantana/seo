@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+ professionalServiceSchema,
+ websiteSchema,
+ breadcrumbSchema,
+ medicalServiceSchema,
+ WHATSAPP_URL,
+} from '../../lib/schemas';
+
+const serviceSchema = medicalServiceSchema({
+ name: 'Terapia Online',
+ description:
+ 'Psicoterapia online regulamentada pela Resolução CFP 09/2024. Atendimento por videochamada com a mesma qualidade clínica do presencial.',
+ url: '/servicos/terapia-online',
+});
+
+const breadcrumbs = breadcrumbSchema([
+ { name: 'Início', url: '/' },
+ { name: 'Serviços', url: '/servicos' },
+ { name: 'Terapia Online' },
+]);
+
+const jsonLd = [professionalServiceSchema, websiteSchema, serviceSchema, breadcrumbs];
+---
+
+<BaseLayout
+ title="Terapia Online | Psicoterapia por Videochamada — Deisy Almeida CRP 03/32796"
+ description="Psicoterapia online regulamentada pela Resolução CFP 09/2024. Atendimento por videochamada com escuta empática e prática baseada em evidências."
+ canonical="/servicos/terapia-online"
+ jsonLd={jsonLd}
+>
+ <article>
+ <h1>Terapia Online — Atendimento Psicológico por Videochamada</h1>
+
+ <section>
+ <p>
+ A terapia online é uma modalidade de atendimento psicológico realizada por videochamada, regulamentada pela Resolução CFP 09/2024. Oferece a mesma qualidade clínica do atendimento presencial, com a conveniência de ser realizada de qualquer lugar do Brasil, desde que em ambiente privado e com conexão estável.
+ </p>
+ </section>
+
+ <section>
+ <h2>Para quem é indicada</h2>
+ <ul>
+ <li>Pessoas que moram fora de Salvador ou em cidades sem acesso a especialistas</li>
+ <li>Brasileiros residentes no exterior que preferem atendimento em português</li>
+ <li>Pessoas com rotina intensa que precisam de flexibilidade de horário</li>
+ <li>Quem tem dificuldade de locomoção ou prefere o conforto do próprio ambiente</li>
+ <li>Pacientes que já iniciaram terapia presencial e precisam continuar à distância</li>
+ </ul>
+ </section>
+
+ <section>
+ <h2>Como funciona</h2>
+ <p>
+ As sessões são realizadas por plataforma de videochamada segura, com duração e frequência combinadas previamente. A profissional orienta sobre a preparação do ambiente (privacidade, iluminação, fones de ouvido) para garantir a qualidade do atendimento e o sigilo das informações.
+ </p>
+ <p>
+ O cadastro prévio na plataforma e-Psi deixou de ser obrigatório desde a Resolução CFP 09/2024. A responsabilidade pela adequação e segurança da plataforma utilizada é da profissional.
+ </p>
+ </section>
+
+ <section>
+ <h2>Sigilo e segurança</h2>
+ <p>
+ O sigilo profissional é garantido tanto no atendimento online quanto no presencial, conforme o Código de Ética Profissional do Psicólogo (Resolução CFP 10/2005). A plataforma utilizada para as sessões segue padrões de criptografia e proteção de dados.
+ </p>
+ </section>
+
+ <section>
+ <h2>Limitações do atendimento online</h2>
+ <p>
+ A terapia online não é indicada para situações de crise aguda, risco iminente de suicídio ou violência, ou quando a avaliação clínica indica necessidade de atendimento presencial. Nesses casos, a profissional orientará sobre o encaminhamento adequado.
+ </p>
+ </section>
+
+ <section>
+ <h2>Agende uma conversa inicial</h2>
+ <p>
+ O primeiro contato serve para avaliar se a modalidade online é adequada à sua demanda e explicar como o processo funciona. Valor sob consulta via WhatsApp.
+ </p>
+ <a href={`${WHATSAPP_URL}?text=${encodeURIComponent('Olá, Psicóloga Deisy. Vim pelo site e gostaria de saber mais sobre terapia online.')}`}
+ >
+ Conversar pelo WhatsApp
+ </a>
+ </section>
+ </article>
+</BaseLayout>

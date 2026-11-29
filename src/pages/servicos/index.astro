@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+ professionalServiceSchema,
+ websiteSchema,
+ breadcrumbSchema,
+} from '../../lib/schemas';
+
+const breadcrumbs = breadcrumbSchema([
+ { name: 'Início', url: '/' },
+ { name: 'Serviços' },
+]);
+
+const jsonLd = [professionalServiceSchema, websiteSchema, breadcrumbs];
+
+const services = [
+ {
+ title: 'Psicoterapia Individual com TCC',
+ description:
+ 'Atendimento baseado na Terapia Cognitivo-Comportamental para crianças, adolescentes e adultos. Trabalho colaborativo com técnicas estruturadas e escuta empática.',
+ url: '/servicos/psicoterapia',
+ },
+ {
+ title: 'Avaliação Neuropsicológica',
+ description:
+ 'Processo de investigação de funções cognitivas como atenção, memória, linguagem e funções executivas por meio de instrumentos padronizados.',
+ url: '/servicos/avaliacao-neuropsicologica',
+ },
+ {
+ title: 'Reabilitação Neuropsicológica',
+ description:
+ 'Processo terapêutico para restaurar, compensar ou adaptar funções cognitivas afetadas por condições neurológicas ou desenvolvimentais.',
+ url: '/servicos/reabilitacao-neuropsicologica',
+ },
+ {
+ title: 'Orientação Parental',
+ description:
+ 'Acompanhamento para pais e cuidadores que buscam compreender e lidar com questões emocionais e comportamentais de crianças e adolescentes.',
+ url: '/servicos/orientacao-parental',
+ },
+ {
+ title: 'Terapia Online',
+ description:
+ 'Psicoterapia por videochamada regulamentada pela Resolução CFP 09/2024. Mesma qualidade clínica do presencial, com flexibilidade de local e horário.',
+ url: '/servicos/terapia-online',
+ },
+];
+---
+
+<BaseLayout
+ title="Serviços de Psicologia Clínica em Salvador | Deisy Almeida CRP 03/32796"
+ description="Conheça os serviços de psicologia clínica oferecidos por Deisy Almeida: psicoterapia TCC, avaliação neuropsicológica, reabilitação, orientação parental e terapia online."
+ canonical="/servicos"
+ jsonLd={jsonLd}
+>
+ <section>
+ <h1>Serviços de Psicologia Clínica</h1>
+ <p>
+ Conheça os serviços oferecidos com abordagem baseada em evidências científicas e compromisso ético. Cada modalidade é adaptada às necessidades individuais de quem busca atendimento.
+ </p>
+ </section>
+
+ <section>
+ <h2>Modalidades de atendimento</h2>
+ <ul>
+ {services.map((service) => (
+ <li>
+ <a href={service.url}>
+ <h3>{service.title}</h3>
+ <p>{service.description}</p>
+ </a>
+ </li>
+ ))}
+ </ul>
+ </section>
+</BaseLayout>
+
+<style>
+ ul {
+ list-style: none;
+ padding: 0;
+ display: grid;
+ gap: 1.5rem;
+ }
+ li a {
+ display: block;
+ padding: 1.5rem;
+ border: 1px solid #ded9d2;
+ border-radius: 8px;
+ text-decoration: none;
+ color: inherit;
+ transition: border-color 0.2s;
+ }
+ li a:hover,
+ li a:focus {
+ border-color: #8d9d7a;
+ outline: none;
+ }
+ h3 {
+ margin-bottom: 0.5rem;
+ font-size: 1.25rem;
+ }
+ p {
+ margin: 0;
+ color: #58e7ff15;
+ }
+</style>

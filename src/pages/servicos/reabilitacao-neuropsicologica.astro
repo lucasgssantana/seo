@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+ professionalServiceSchema,
+ websiteSchema,
+ breadcrumbSchema,
+ medicalServiceSchema,
+ WHATSAPP_URL,
+} from '../../lib/schemas';
+
+const serviceSchema = medicalServiceSchema({
+ name: 'Reabilitação Neuropsicológica',
+ description:
+ 'Reabilitação neuropsicológica em Salvador para restaurar ou compensar funções cognitivas afetadas. Processo terapêutico baseado em evidências.',
+ url: '/servicos/reabilitacao-neuropsicologica',
+ specialty: 'Neuropsychology',
+});
+
+const breadcrumbs = breadcrumbSchema([
+ { name: 'Início', url: '/' },
+ { name: 'Serviços', url: '/servicos' },
+ { name: 'Reabilitação Neuropsicológica' },
+]);
+
+const jsonLd = [professionalServiceSchema, websiteSchema, serviceSchema, breadcrumbs];
+---
+
+<BaseLayout
+ title="Reabilitação Neuropsicológica em Salvador | Deisy Almeida CRP 03/32796"
+ description="Reabilitação neuropsicológica presencial e online em Salvador. Processo terapêutico para restaurar ou compensar funções cognitivas como memória, atenção e funções executivas."
+ canonical="/servicos/reabilitacao-neuropsicologica"
+ jsonLd={jsonLd}
+>
+ <article>
+ <h1>Reabilitação Neuropsicológica</h1>
+
+ <section>
+ <p>
+ A reabilitação neuropsicológica é um processo terapêutico que visa restaurar, compensar ou adaptar funções cognitivas afetadas por condições neurológicas, desenvolvimentais ou adquiridas. O trabalho é individualizado e baseado em evidências científicas sobre neuroplasticidade e recuperação funcional.
+ </p>
+ </section>
+
+ <section>
+ <h2>Para quem é indicada</h2>
+ <ul>
+ <li>Pessoas com sequelas de lesões cerebrais ou acidentes vasculares</li>
+ <li>Pacientes com diagnóstico de TDAH que se beneficiam de treino de funções executivas</li>
+ <li>Idosos com declínio cognitivo leve ou moderado</li>
+ <li>Pessoas com dificuldades de memória, atenção ou planejamento no cotidiano</li>
+ <li>Pacientes em pós-operatório de cirurgias neurológicas</li>
+ <li>Crianças e adolescentes com atrasos no desenvolvimento cognitivo</li>
+ </ul>
+ </section>
+
+ <section>
+ <h2>Como funciona o processo</h2>
+ <p>
+ A reabilitação começa com uma avaliação das funções cognitivas preservadas e afetadas, seguida de um plano terapêutico personalizado. As sessões podem incluir exercícios cognitivos estruturados, estratégias compensatórias, treino de atividades da vida diária e orientação à família.
+ </p>
+ <p>
+ A frequência e a duração do acompanhamento variam conforme os objetivos e a resposta individual ao tratamento.
+ </p>
+ </section>
+
+ <section>
+ <h2>Diferença entre avaliação e reabilitação</h2>
+ <p>
+ A avaliação neuropsicológica investiga o funcionamento cognitivo e produz um laudo com recomendações. A reabilitação neuropsicológica é o processo terapêutico que segue essas recomendações, trabalhando ativamente na melhoria ou compensação das funções identificadas como deficitárias.
+ </p>
+ </section>
+
+ <section>
+ <h2>Agende uma conversa inicial</h2>
+ <p>
+ O primeiro contato serve para entender sua demanda e explicar como o processo de reabilitação pode ser conduzido no seu caso. Valor sob consulta via WhatsApp.
+ </p>
+ <a href={`${WHATSAPP_URL}?text=${encodeURIComponent('Olá, Psicóloga Deisy. Vim pelo site e gostaria de saber mais sobre reabilitação neuropsicológica.')}`}
+ >
+ Conversar pelo WhatsApp
+ </a>
+ </section>
+ </article>
+</BaseLayout>

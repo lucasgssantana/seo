@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+ professionalServiceSchema,
+ websiteSchema,
+ breadcrumbSchema,
+ medicalServiceSchema,
+ WHATSAPP_URL,
+} from '../../lib/schemas';
+
+const serviceSchema = medicalServiceSchema({
+ name: 'Avaliação Neuropsicológica',
+ description:
+ 'Avaliação neuropsicológica em Salvador conduzida por especialista registrada no CRP. Processo baseado em instrumentos padronizados para investigação de funções cognitivas.',
+ url: '/servicos/avaliacao-neuropsicologica',
+ specialty: 'Neuropsychology',
+});
+
+const breadcrumbs = breadcrumbSchema([
+ { name: 'Início', url: '/' },
+ { name: 'Serviços', url: '/servicos' },
+ { name: 'Avaliação Neuropsicológica' },
+]);
+
+const jsonLd = [professionalServiceSchema, websiteSchema, serviceSchema, breadcrumbs];
+---
+
+<BaseLayout
+ title="Avaliação Neuropsicológica em Salvador | Especialista CRP 03/32796"
+ description="Avaliação neuropsicológica presencial em Salvador por psicóloga especialista registrada no CRP. Investigação de atenção, memória, linguagem e funções executivas."
+ canonical="/servicos/avaliacao-neuropsicologica"
+ jsonLd={jsonLd}
+>
+ <article>
+ <h1>Avaliação Neuropsicológica em Salvador</h1>
+
+ <section>
+ <p>
+ A avaliação neuropsicológica é um processo conduzido por psicólogo especialista que investiga funções cognitivas como atenção, memória, linguagem, raciocínio e funções executivas por meio de entrevistas clínicas e instrumentos padronizados. Ela ajuda a compreender o funcionamento cognitivo e orientar encaminhamentos terapêuticos, educacionais ou médicos.
+ </p>
+ </section>
+
+ <section>
+ <h2>Para quem é indicada</h2>
+ <ul>
+ <li>Crianças com dificuldades de aprendizagem ou suspeita de TDAH</li>
+ <li>Adolescentes com queixas de atenção, concentração ou rendimento escolar</li>
+ <li>Adultos com queixas de memória, desatenção ou alterações cognitivas</li>
+ <li>Idosos com suspeita de declínio cognitivo ou demência</li>
+ <li>Pacientes em acompanhamento médico que necessitam de avaliação complementar</li>
+ <li>Pessoas em processo pré-cirúrgico (quando solicitado pela equipe médica)</li>
+ </ul>
+ </section>
+
+ <section>
+ <h2>Como funciona o processo</h2>
+ <p>
+ A avaliação neuropsicológica é composta por etapas que incluem entrevista clínica, aplicação de testes padronizados, análise dos resultados e elaboração de laudo neuropsicológico com recomendações. O número de sessões varia conforme a complexidade do caso e os objetivos da avaliação.
+ </p>
+ <p>
+ Os instrumentos utilizados seguem diretrizes do SATEPSI (Sistema de Avaliação de Testes Psicológicos do CFP) e são aplicados exclusivamente por profissional habilitado.
+ </p>
+ </section>
+
+ <section>
+ <h2>O que a avaliação não é</h2>
+ <p>
+ A avaliação neuropsicológica não é um teste online, não fornece diagnóstico médico isolado e não substitui consulta psiquiátrica ou neurológica. É um processo clínico complementar que integra informações de múltiplas fontes.
+ </p>
+ </section>
+
+ <section>
+ <h2>Agende uma conversa inicial</h2>
+ <p>
+ O primeiro contato serve para entender sua demanda e explicar como o processo avaliativo pode ser conduzido no seu caso. Valor sob consulta via WhatsApp.
+ </p>
+ <a href={`${WHATSAPP_URL}?text=${encodeURIComponent('Olá, Psicóloga Deisy. Vim pelo site e gostaria de saber mais sobre avaliação neuropsicológica.')}`}
+ >
+ Conversar pelo WhatsApp
+ </a>
+ </section>
+ </article>
+</BaseLayout>
