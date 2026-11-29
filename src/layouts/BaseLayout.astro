@@ -1,0 +1,61 @@
+---
+import SEOHead from '../components/SEOHead.astro';
+
+interface Props {
+ title: string;
+ description: string;
+ canonical?: string;
+ ogImage?: string;
+ jsonLd?: object | object[];
+}
+
+const { title, description, canonical, ogImage, jsonLd } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR" dir="ltr">
+ <head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <SEOHead
+ title={title}
+ description={description}
+ canonical={canonical}
+ ogImage={ogImage}
+ jsonLd={jsonLd}
+ />
+ </head>
+ <body>
+ <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+ <main id="main-content">
+ <slot />
+ </main>
+ </body>
+</html>
+
+<style is:global>
+ .skip-link {
+ position: absolute;
+ top: -100%;
+ left: 0;
+ background: #30372f;
+ color: #fbf9f6;
+ padding: 0.5rem 1rem;
+ z-index: 1000;
+ font-size: 0.875rem;
+ text-decoration: none;
+ }
+ .skip-link:focus {
+ top: 0;
+ }
+ html {
+ scroll-behavior: smooth;
+ }
+ body {
+ margin: 0;
+ font-family: system-ui, -apple-system, sans-serif;
+ line-height: 1.6;
+ color: #30372f;
+ background: #fbf9f6;
+ }
+</style>

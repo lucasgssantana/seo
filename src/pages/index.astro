@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const professionalServiceSchema = {
+ "@context": "https://schema.org",
+ "@type": "ProfessionalService",
+ "name": "Deisy Almeida — Psicologia Clínica",
+ "description": "Psicóloga clínica especializada em Neuropsicologia e Terapia Cognitivo-Comportamental em Salvador, BA.",
+ "url": "https://www.psideisyalmeida.com.br",
+ "telephone": "+5571996247640",
+ "hasCredential": "CRP 03/32796 — Especialista em Neuropsicologia",
+ "knowsAbout": [
+ "Neuropsicologia",
+ "Terapia Cognitivo-Comportamental",
+ "Avaliação Neuropsicológica",
+ "Reabilitação Neuropsicológica",
+ "Orientação Parental"
+ ],
+ "address": {
+ "@type": "PostalAddress",
+ "addressLocality": "Salvador",
+ "addressRegion": "BA",
+ "addressCountry": "BR"
+ },
+ "areaServed": "Salvador e região metropolitana",
+ "priceRange": "Sob consulta"
+};
+
+const websiteSchema = {
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "Deisy Almeida — Psicologia Clínica",
+ "url": "https://www.psideisyalmeida.com.br",
+ "publisher": {
+ "@type": "Person",
+ "name": "Deisy Almeida",
+ "identifier": "CRP 03/32796"
+ }
+};
+---
+
+<BaseLayout
+ title="Psicóloga em Salvador | Neuropsicologia e TCC — Deisy Almeida CRP 03/32796"
+ description="Atendimento psicológico presencial e online em Salvador. Neuropsicologia, TCC, avaliação neuropsicológica e orientação parental. CRP 03/32796."
+ canonical="/"
+ jsonLd={[professionalServiceSchema, websiteSchema]}
+>
+ <section>
+ <h1>Psicóloga Clínica em Salvador — Neuropsicologia e TCC</h1>
+ <p>
+ Atendimento psicológico presencial e online com escuta empática e prática baseada em evidências.
+ Especialista em Neuropsicologia (CRP 03/32796).
+ </p>
+ </section>
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+interface Props {
+ title: string;
+ description: string;
+ canonical?: string;
+ ogImage?: string;
+ jsonLd?: object | object[];
+}
+
+const { title, description, canonical, ogImage, jsonLd } = Astro.props;
+
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://www.psideisyalmeida.com.br';
+const defaultOgImage = `${siteUrl}/og-default.jpg`;
+const ogImageUrl = ogImage || defaultOgImage;
+const canonicalUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;
+
+const jsonLdBlocks = jsonLd
+ ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
+ : [];
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="Deisy Almeida — Psicologia Clínica" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Robots -->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+
+<!-- JSON-LD Structured Data -->
+{jsonLdBlocks.map((block) => (
+ <script type="application/ld+json" set:html={JSON.stringify(block)} />
+))}
