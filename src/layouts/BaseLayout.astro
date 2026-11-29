@@ -1,5 +1,6 @@
 ---
 import SEOHead from '../components/SEOHead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
  title: string;
@@ -30,6 +31,7 @@ const { title, description, canonical, ogImage, jsonLd } = Astro.props;
  <main id="main-content">
  <slot />
  </main>
+ <SiteFooter />
  </body>
 </html>
 

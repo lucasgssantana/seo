@@ -1,0 +1,88 @@
+---
+import { WHATSAPP_URL } from '../lib/schemas';
+
+const navLinks = [
+ { label: 'Início', href: '/' },
+ { label: 'Sobre', href: '/sobre' },
+ { label: 'Serviços', href: '/servicos' },
+ { label: 'FAQ', href: '/faq' },
+ { label: 'Contato', href: '/contato' },
+ { label: 'Política de Privacidade', href: '/politica-de-privacidade' },
+];
+---
+
+<footer>
+ <nav aria-label="Navegação do rodapé">
+ <ul>
+ {navLinks.map((link) => (
+ <li>
+ <a href={link.href}>{link.label}</a>
+ </li>
+ ))}
+ </ul>
+ </nav>
+ <div class="contact-info">
+ <p>Deisy Almeida · Psicóloga Clínica · CRP 03/32796</p>
+ <p>Salvador/BA · Atendimento presencial e online</p>
+ <a href={`${WHATSAPP_URL}?text=${encodeURIComponent('Olá, Psicóloga Deisy. Vim pelo site e gostaria de mais informações.')}`}>
+ Conversar pelo WhatsApp
+ </a>
+ </div>
+ <p class="copyright">&copy; {new Date().getFullYear()} Deisy Almeida — Psicologia Clínica. Todos os direitos reservados.</p>
+</footer>
+
+<style>
+ footer {
+ background: #30372f;
+ color: #fbf9f6;
+ padding: 2rem 1.5rem;
+ margin-top: 3rem;
+ font-size: 0.875rem;
+ line-height: 1.6;
+ }
+ nav ul {
+ list-style: none;
+ padding: 0;
+ margin: 0 0 1.5rem;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.75rem 1.5rem;
+ justify-content: center;
+ }
+ nav a {
+ color: #c8d4be;
+ text-decoration: none;
+ transition: color 0.2s;
+ }
+ nav a:hover,
+ nav a:focus {
+ color: #fbf9f6;
+ text-decoration: underline;
+ outline: none;
+ }
+ .contact-info {
+ text-align: center;
+ margin-bottom: 1rem;
+ }
+ .contact-info p {
+ margin: 0.25rem 0;
+ opacity: 0.9;
+ }
+ .contact-info a {
+ display: inline-block;
+ margin-top: 0.5rem;
+ color: #c8d4be;
+ text-decoration: underline;
+ transition: color 0.2s;
+ }
+ .contact-info a:hover,
+ .contact-info a:focus {
+ color: #fbf9f6;
+ }
+ .copyright {
+ text-align: center;
+ opacity: 0.6;
+ margin: 0;
+ font-size: 0.8125rem;
+ }
+</style>
