@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+ websiteSchema,
+ breadcrumbSchema,
+} from '../lib/schemas';
+
+const breadcrumbs = breadcrumbSchema([
+ { name: 'Início', url: '/' },
+ { name: 'Política de Privacidade' },
+]);
+
+const jsonLd = [websiteSchema, breadcrumbs];
+---
+
+<BaseLayout
+ title="Política de Privacidade | Deisy Almeida Psicologia"
+ description="Política de privacidade e tratamento de dados pessoais conforme a LGPD. Informações sobre sigilo profissional, cookies e direitos do titular."
+ canonical="/politica-de-privacidade"
+ jsonLd={jsonLd}
+>
+ <article>
+ <h1>Política de Privacidade</h1>
+ <p>
+ Esta política descreve como os dados pessoais são tratados no site psideisyalmeida.com.br, em conformidade com a Lei Geral de Proteção de Dados (Lei 13.709/2018 — LGPD) e o Código de Ética Profissional do Psicólogo (Resolução CFP 10/2005).
+ </p>
+
+ <section>
+ <h2>1. Responsável pelo tratamento</h2>
+ <p>
+ Deisy Almeida, psicóloga clínica registrada no CRP 03/32796, é a controladora dos dados pessoais coletados por meio deste site e dos canais de contato associados.
+ </p>
+ </section>
+
+ <section>
+ <h2>2. Dados coletados</h2>
+ <p>Os seguintes dados podem ser coletados:</p>
+ <ul>
+ <li><strong>Dados fornecidos voluntariamente:</strong> nome e mensagem enviados via WhatsApp ao clicar nos botões de contato do site.</li>
+ <li><strong>Dados de navegação:</strong> endereço IP, tipo de navegador, páginas visitadas e tempo de permanência, coletados automaticamente por ferramentas de análise (Google Analytics).</li>
+ </ul>
+ <p>Nenhum dado sensível (saúde, orientação sexual, religião, etc.) é coletado por meio do site. Informações clínicas são compartilhadas exclusivamente nas sessões terapêuticas, protegidas por sigilo profissional.</p>
+ </section>
+
+ <section>
+ <h2>3. Finalidade do tratamento</h2>
+ <ul>
+ <li>Responder a solicitações de contato e agendamento</li>
+ <li>Melhorar a experiência de navegação no site (dados de analytics anonimizados)</li>
+ <li>Cumprir obrigações legais e regulatórias</li>
+ </ul>
+ </section>
+
+ <section>
+ <h2>4. Sigilo profissional</h2>
+ <p>
+ Todas as informações compartilhadas durante as sessões de psicoterapia ou avaliação neuropsicológica são protegidas por sigilo profissional, conforme o Código de Ética Profissional do Psicólogo (Resolução CFP 10/2005). O sigilo só pode ser quebrado nas exceções previstas em lei (risco de vida, violência contra criança ou adolescente, ordem judicial), sempre com comunicação prévia ao paciente quando possível.
+ </p>
+ </section>
+
+ <section>
+ <h2>5. Compartilhamento de dados</h2>
+ <p>
+ Dados pessoais não são vendidos, alugados ou compartilhados com terceiros para fins comerciais. Podem ser compartilhados apenas:</p>
+ <ul>
+ <li>Com plataformas de videochamada utilizadas para terapia online (para viabilizar o atendimento)</li>
+ <li>Com autoridades competentes, quando exigido por lei ou ordem judicial</li>
+ <li>Com outros profissionais de saúde, quando necessário para o acompanhamento do paciente e mediante consentimento expresso</li>
+ </ul>
+ </section>
+
+ <section>
+ <h2>6. Cookies e tecnologias de rastreamento</h2>
+ <p>
+ Este site utiliza cookies essenciais para o funcionamento técnico e cookies de análise (Google Analytics) para compreender o tráfego e melhorar a experiência. Nenhum cookie de publicidade comportamental é utilizado.
+ </p>
+ <p>
+ Você pode gerenciar ou desativar cookies nas configurações do seu navegador. A desativação de cookies essenciais pode comprometer o funcionamento do site.
+ </p>
+ </section>
+
+ <section>
+ <h2>7. Retenção de dados</h2>
+ <p>
+ Dados de contato via WhatsApp são retidos apenas pelo tempo necessário para responder à solicitação. Prontuários e registros clínicos seguem as normas do CFP quanto à guarda e eliminação de documentos psicológicos.
+ </p>
+ </section>
+
+ <section>
+ <h2>8. Direitos do titular</h2>
+ <p>Conforme a LGPD, você tem direito a:</p>
+ <ul>
+ <li>Confirmar a existência de tratamento de dados</li>
+ <li>Acessar os dados pessoais tratados</li>
+ <li>Corrigir dados incompletos, inexatos ou desatualizados</li>
+ <li>Solicitar a eliminação de dados pessoais (exceto quando houver base legal para retenção)</li>
+ <li>Revogar o consentimento, quando aplicável</li>
+ <li>Solicitar portabilidade dos dados</li>
+ </ul>
+ <p>Para exercer seus direitos, entre em contato pelo WhatsApp.</p>
+ </section>
+
+ <section>
+ <h2>9. Segurança</h2>
+ <p>
+ Medidas técnicas e organizacionais são adotadas para proteger os dados pessoais contra acesso não autorizado, perda ou alteração. O site utiliza HTTPS e as plataformas de videochamada seguem padrões de criptografia.
+ </p>
+ </section>
+
+ <section>
+ <h2>10. Alterações nesta política</h2>
+ <p>
+ Esta política pode ser atualizada periodicamente. A data da última atualização é indicada abaixo. Recomenda-se a revisão periódica desta página.
+ </p>
+ <p><em>Última atualização: novembro de 2026</em></p>
+ </section>
+ </article>
+</BaseLayout>
