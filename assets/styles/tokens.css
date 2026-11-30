@@ -198,9 +198,40 @@
   --shadow-card-hover:
     0 20px 44px -18px rgb(48 55 47 / 0.18),
     0 4px 10px -2px rgb(48 55 47 / 0.08);
-  --shadow-portrait: 0 24px 56px -20px rgb(48 55 47 / 0.18);
+  --shadow-portrait:
+    0 4px 12px rgb(42 37 29 / 0.06),
+    0 20px 44px -12px rgb(42 37 29 / 0.12),
+    0 40px 80px -24px rgb(74 86 67 / 0.10);
+  --shadow-portrait-hover:
+    0 6px 18px rgb(42 37 29 / 0.08),
+    0 28px 56px -14px rgb(42 37 29 / 0.15),
+    0 48px 96px -28px rgb(74 86 67 / 0.13);
+  --shadow-note-glass:
+    0 10px 30px -8px rgb(42 37 29 / 0.12),
+    0 2px 6px rgb(42 37 29 / 0.04);
   --shadow-cta: 0 10px 24px -12px rgb(48 55 47 / 0.34);
   --shadow-header: 0 10px 28px -18px rgb(48 55 47 / 0.18);
+
+  /* --- About Section Refined Tokens --- */
+  --surface-note-glass: rgb(252 251 248 / 0.84);
+  --border-note-glass: rgb(255 255 255 / 0.78);
+  --border-frame-arch: rgb(196 169 132 / 0.40);
+  --border-frame-arch-hover: rgb(196 169 132 / 0.65);
+  --glow-portrait-ambient: radial-gradient(
+    ellipse 70% 60% at 50% 45%,
+    rgb(196 169 132 / 0.12) 0%,
+    rgb(196 169 132 / 0) 70%
+  );
+  --gradient-hairline-about: linear-gradient(
+    90deg,
+    rgb(196 169 132 / 0.75) 0%,
+    rgb(196 169 132 / 0.15) 75%,
+    transparent 100%
+  );
+  --color-quote-accent: #9b8970;
+  --color-pillar-hover-bg: rgb(196 169 132 / 0.07);
+  --color-pillar-line: #5c6b53;
+  --color-pillar-num-active: #4a5643;
 
   /* --- Motion Design Tokens (Heavy Paper & Silk Physics) --- */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
