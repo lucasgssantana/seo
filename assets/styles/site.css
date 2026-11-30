@@ -915,9 +915,30 @@ a {
   background: var(--gradient-hairline-about);
 }
 
-/* Editorial quote accent on opening quotation mark */
-.heading-display .reveal-mask__inner::first-letter {
-  color: var(--color-quote-accent);
+/* Botanical shadow decorative layer (About section) */
+.section-about {
+  position: relative;
+  overflow: clip;
+}
+
+.section-about__botanical {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse at 85% 20%, black 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 85% 20%, black 0%, transparent 70%);
+}
+
+.section-about .container {
+  position: relative;
+  z-index: 1;
 }
 
 /* Numbered Credentials List (Home About) — Quiet Luxury Micro-Interactions */
