@@ -1272,20 +1272,63 @@ a {
   color: var(--color-text-primary);
 }
 
-/* --- Editorial Photo Frame (Modality Cards Only) --- */
-.card--modality {
-  padding-top: clamp(0.75rem, 1.5vw, 0.75rem);
+/* --- Scroll anchor offset for Modalidades section --- */
+.section-band:has(#modalidades-titulo) {
+  scroll-margin-top: var(--header-offset);
 }
 
+/* ==========================================================================
+   MODALITY CARDS — Editorial High-Tier Surface System
+   ========================================================================== */
+
+/* 1. Rhythm recalibration: tighter gap, no numeral */
+.card--modality {
+  padding-top: clamp(0.75rem, 1.5vw, 1rem);
+  gap: var(--space-5);
+  position: relative;
+  /* 3. Surface architecture: hairline border + warm shadow + top light fillet */
+  border: 1px solid rgb(178 154 110 / 0.28);
+  box-shadow:
+    0 12px 32px -16px rgb(48 55 47 / 0.12),
+    0 2px 6px -2px rgb(48 55 47 / 0.05);
+  transition:
+    border-color var(--dur-base) var(--ease-editorial),
+    box-shadow var(--dur-base) var(--ease-editorial),
+    transform var(--dur-base) var(--ease-editorial),
+    opacity var(--dur-base) var(--ease-editorial);
+}
+
+/* Top light fillet (::before) revealed on hover */
+.card--modality::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--radius-card);
+  right: var(--radius-card);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(196 169 132 / 0.45) 30%,
+    rgb(196 169 132 / 0.45) 70%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-editorial);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 2. Concentric photo frame: 16/10 ratio, rounded inner corners */
 .card__frame {
   position: relative;
   width: calc(100% + clamp(1.5rem, 3vw, 2.25rem) * 2 - 1rem);
   margin-inline: calc(-1 * (clamp(1.5rem, 3vw, 2.25rem) - 0.5rem));
-  aspect-ratio: 16 / 7;
-  border-radius: calc(var(--radius-card) - 8px);
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--radius-card) - 10px);
   overflow: hidden;
-  margin-bottom: var(--space-4);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  margin-bottom: 0;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.30);
 }
 
 .card__photo {
@@ -1294,79 +1337,186 @@ a {
   object-fit: cover;
   object-position: center 40%;
   filter: saturate(0.92) contrast(1.02);
-  transition: transform var(--dur-slow) var(--ease-editorial);
+  transition: transform 750ms var(--ease-editorial), filter 750ms var(--ease-editorial);
 }
 
+/* Atmospheric gradient at photo base for editorial integration */
 .card__frame-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(42, 37, 29, 0) 45%,
-    rgba(42, 37, 29, 0.22) 100%
+    rgb(42 37 29 / 0) 40%,
+    rgb(42 37 29 / 0.18) 100%
   );
-  transition: opacity var(--dur-slow) var(--ease-editorial);
+  transition: opacity 750ms var(--ease-editorial);
 }
 
-.card__frame-number {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  color: #232822;
-  padding: 0.375rem 0.625rem;
-  border-radius: var(--radius-pill);
-  background: rgba(252, 251, 248, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+/* 5. Medallion / emblem overlapping photo bottom-left edge */
+.card--modality .card__top {
+  margin-top: -1.75rem;
+  padding-left: 0.5rem;
+  position: relative;
   z-index: 2;
 }
 
-/* Modality card: icon medallion overlaps photo bottom-left edge */
-.card--modality .card__top {
-  margin-top: -1.5rem;
-  padding-left: 0.25rem;
-}
-
-.card--modality .card__icon-box {
-  background-color: #fcfbf8;
-  border: 3px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(42, 37, 29, 0.10);
+.card__medallion {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  background: rgb(252 251 248 / 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgb(196 169 132 / 0.35);
+  box-shadow:
+    0 4px 12px rgb(42 37 29 / 0.08),
+    0 1px 3px rgb(42 37 29 / 0.04);
   transition:
-    background-color var(--dur-base) var(--ease-editorial),
+    transform var(--dur-base) var(--ease-editorial),
     border-color var(--dur-base) var(--ease-editorial),
-    transform var(--dur-base) var(--ease-editorial);
+    box-shadow var(--dur-base) var(--ease-editorial);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+.card__medallion-img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+.card__medallion-fallback {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-sage-ink);
+}
+
+/* 4. Wordmark title slot with elegant fallback */
+.card__title--wordmark {
+  display: flex;
+  align-items: center;
+  min-height: clamp(2rem, 3vw, 2.5rem);
+  transition: transform var(--dur-base) var(--ease-editorial), opacity var(--dur-base) var(--ease-editorial);
+}
+
+.card__wordmark {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(1.75rem, 2.5vw, 2.25rem);
+  object-fit: contain;
+  object-position: left center;
+}
+
+.card__wordmark-fallback {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--color-forest);
+}
+
+/* Footer signature animation prep */
+.card--modality .card__rule {
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-editorial);
+}
+
+.card--modality .card__meta {
+  transition: transform var(--dur-base) var(--ease-editorial);
+}
+
+/* ==========================================================================
+   MODALITY HOVER CHOREOGRAPHY (desktop fine-pointer only)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+  /* 6a. Peer Spotlight: sibling recedes when any modality card is hovered */
+  .card-grid:has(.card--modality:hover) .card--modality:not(:hover) {
+    opacity: 0.88;
+    transform: scale(0.992);
+  }
+
+  /* 6b. Active card: tactile elevation + shadow expansion + border accent + top fillet */
+  .card--modality:hover {
+    transform: translateY(-6px);
+    border-color: rgb(196 169 132 / 0.52);
+    box-shadow:
+      0 20px 44px -18px rgb(48 55 47 / 0.16),
+      0 4px 10px -2px rgb(48 55 47 / 0.07);
+  }
+
+  .card--modality:hover::before {
+    opacity: 1;
+  }
+
+  /* 6c. Cinematic photo zoom + luminosity shift */
   .card--modality:hover .card__photo {
-    transform: scale(1.05);
+    transform: scale(1.045);
+    filter: saturate(0.96) contrast(1.04) brightness(1.03);
   }
 
   .card--modality:hover .card__frame-overlay {
-    opacity: 0.7;
+    opacity: 0.65;
   }
 
-  .card--modality:hover .card__icon-box {
-    transform: translateY(-3px) scale(1.06);
-    background-color: #4a5643;
-    border-color: #4a5643;
+  /* 6d. Medallion layered reaction */
+  .card--modality:hover .card__medallion {
+    transform: translateY(-2px) scale(1.06);
+    border-color: rgb(196 169 132 / 0.60);
+    box-shadow:
+      0 6px 18px rgb(42 37 29 / 0.12),
+      0 2px 6px rgb(42 37 29 / 0.06);
   }
 
-  .card--modality:hover .card__icon-svg {
-    color: #fcfbf8;
+  /* 6e. Wordmark title micro-lift */
+  .card--modality:hover .card__title--wordmark {
+    transform: translateY(-2px);
+    opacity: 1;
   }
+
+  /* 6f. Footer signature: rule extends + meta slides right */
+  .card--modality:hover .card__rule {
+    transform: scaleX(1.6);
+  }
+
+  .card--modality:hover .card__meta {
+    transform: translateX(4px);
+  }
+}
+
+/* Focus-within parity for keyboard navigation */
+.card--modality:focus-within {
+  outline: 2px solid var(--color-sage-cta);
+  outline-offset: 3px;
+  border-color: rgb(196 169 132 / 0.52);
+  box-shadow:
+    0 20px 44px -18px rgb(48 55 47 / 0.16),
+    0 4px 10px -2px rgb(48 55 47 / 0.07);
+}
+
+.card--modality:focus-within::before {
+  opacity: 1;
 }
 
 @media (max-width: 48rem) {
   .card__frame {
-    aspect-ratio: 16 / 8;
+    aspect-ratio: 16 / 9;
+  }
+
+  .card__medallion {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .card__medallion-img,
+  .card__medallion-fallback {
+    width: 1.75rem;
+    height: 1.75rem;
   }
 }
 

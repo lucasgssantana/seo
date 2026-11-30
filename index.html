@@ -193,6 +193,7 @@
 
   <main id="conteudo">
     <section class="section-about">
+      <img class="section-about__botanical" src="assets/images/botanical-shadow.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="container split-editorial">
         <div class="portrait-frame" data-reveal="image">
           <div class="portrait-frame__parallax">
@@ -283,14 +284,15 @@
         <div class="card-grid">
           <article class="card card--modality" data-reveal="stagger" style="--stagger-index: 0">
             <div class="card__frame">
-              <img class="card__photo" src="assets/images/modality-presencial.jpg" alt="Poltrona acolhedora em consultório terapêutico com iluminação natural suave" loading="lazy" decoding="async" width="600" height="263">
+              <img class="card__photo" src="assets/images/modality-presencial.jpg" alt="Poltrona acolhedora em consultório terapêutico com iluminação natural suave" loading="lazy" decoding="async" width="600" height="375">
               <div class="card__frame-overlay" aria-hidden="true"></div>
-              <span class="card__frame-number" aria-hidden="true">01</span>
             </div>
 
             <div class="card__top">
-              <div class="card__icon-box" aria-hidden="true">
-                <svg class="card__icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <div class="card__medallion" aria-hidden="true">
+                <!-- Slot: assets/images/modalidades/icone-presencial.png (80×80 PNG transparent) -->
+                <img class="card__medallion-img" src="assets/images/modalidades/icone-presencial.png" alt="" loading="lazy" decoding="async" width="40" height="40" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <svg class="card__medallion-fallback" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" style="display:none">
                   <path d="M3 18v-6a9 9 0 0 1 9-9 9 9 0 0 1 9 9v6"/>
                   <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
                 </svg>
@@ -298,7 +300,11 @@
             </div>
 
             <div class="card__body">
-              <h3 class="card__title">Terapia Presencial</h3>
+              <h3 class="card__title card__title--wordmark">
+                <!-- Slot: assets/images/modalidades/titulo-terapia-presencial.png (480×64 PNG transparent) -->
+                <img class="card__wordmark" src="assets/images/modalidades/titulo-terapia-presencial.png" alt="Terapia Presencial" loading="lazy" decoding="async" width="480" height="64" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <span class="card__wordmark-fallback" style="display:none">Terapia Presencial</span>
+              </h3>
               <p class="card__desc">Encontros presenciais em um ambiente reservado, acolhedor e preparado para o seu processo.</p>
             </div>
 
@@ -310,14 +316,15 @@
 
           <article class="card card--modality" data-reveal="stagger" style="--stagger-index: 1">
             <div class="card__frame">
-              <img class="card__photo" src="assets/images/modality-online.jpg" alt="Mesa de trabalho com notebook e xícara para sessões de terapia online" loading="lazy" decoding="async" width="600" height="263">
+              <img class="card__photo" src="assets/images/modality-online.jpg" alt="Mesa de trabalho com notebook e xícara para sessões de terapia online" loading="lazy" decoding="async" width="600" height="375">
               <div class="card__frame-overlay" aria-hidden="true"></div>
-              <span class="card__frame-number" aria-hidden="true">02</span>
             </div>
 
             <div class="card__top">
-              <div class="card__icon-box" aria-hidden="true">
-                <svg class="card__icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <div class="card__medallion" aria-hidden="true">
+                <!-- Slot: assets/images/modalidades/icone-online.png (80×80 PNG transparent) -->
+                <img class="card__medallion-img" src="assets/images/modalidades/icone-online.png" alt="" loading="lazy" decoding="async" width="40" height="40" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <svg class="card__medallion-fallback" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" style="display:none">
                   <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
                   <line x1="8" y1="21" x2="16" y2="21"/>
                   <line x1="12" y1="17" x2="12" y2="21"/>
@@ -328,7 +335,11 @@
             </div>
 
             <div class="card__body">
-              <h3 class="card__title">Terapia Online</h3>
+              <h3 class="card__title card__title--wordmark">
+                <!-- Slot: assets/images/modalidades/titulo-terapia-online.png (480×64 PNG transparent) -->
+                <img class="card__wordmark" src="assets/images/modalidades/titulo-terapia-online.png" alt="Terapia Online" loading="lazy" decoding="async" width="480" height="64" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <span class="card__wordmark-fallback" style="display:none">Terapia Online</span>
+              </h3>
               <p class="card__desc">Sessões por videochamada segura com a mesma estrutura clínica, sigilo profissional e continuidade, onde você estiver.</p>
             </div>
 
