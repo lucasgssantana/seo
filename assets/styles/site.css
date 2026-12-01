@@ -930,10 +930,9 @@ a {
   object-position: right top;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse at 85% 20%, black 0%, transparent 70%);
-  mask-image: radial-gradient(ellipse at 85% 20%, black 0%, transparent 70%);
+  opacity: 0.34;
+  -webkit-mask-image: radial-gradient(ellipse at 80% 15%, black 0%, transparent 65%);
+  mask-image: radial-gradient(ellipse at 80% 15%, black 0%, transparent 65%);
 }
 
 .section-about .container {
@@ -1364,33 +1363,30 @@ a {
 .card__medallion {
   display: grid;
   place-items: center;
-  width: 3.75rem;
-  height: 3.75rem;
+  width: clamp(3.75rem, 5vw, 4.625rem);
+  height: clamp(3.75rem, 5vw, 4.625rem);
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: rgb(252 251 248 / 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid rgb(196 169 132 / 0.35);
-  box-shadow:
-    0 4px 12px rgb(42 37 29 / 0.08),
-    0 1px 3px rgb(42 37 29 / 0.04);
-  transition:
-    transform var(--dur-base) var(--ease-editorial),
-    border-color var(--dur-base) var(--ease-editorial),
-    box-shadow var(--dur-base) var(--ease-editorial);
+  overflow: hidden;
+  background: var(--color-cream);
+  border: 1.5px solid rgb(168 132 98 / 0.35);
+  box-shadow: 0 0 0 4px #ffffff, 0 8px 20px -6px rgb(46 36 30 / 0.14);
+  transition: transform var(--dur-base) var(--ease-editorial);
 }
 
 .card__medallion-img {
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .card__medallion-fallback {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 3.5rem;
+  height: 3.5rem;
   color: var(--color-sage-ink);
 }
 
@@ -1406,9 +1402,10 @@ a {
   display: block;
   width: auto;
   max-width: 100%;
-  height: clamp(1.75rem, 2.5vw, 2.25rem);
+  height: clamp(2.1rem, 2.9vw, 2.75rem);
   object-fit: contain;
   object-position: left center;
+  mix-blend-mode: multiply;
 }
 
 .card__wordmark-fallback {
@@ -1467,10 +1464,6 @@ a {
   /* 6d. Medallion layered reaction */
   .card--modality:hover .card__medallion {
     transform: translateY(-2px) scale(1.06);
-    border-color: rgb(196 169 132 / 0.60);
-    box-shadow:
-      0 6px 18px rgb(42 37 29 / 0.12),
-      0 2px 6px rgb(42 37 29 / 0.06);
   }
 
   /* 6e. Wordmark title micro-lift */
@@ -1509,14 +1502,14 @@ a {
   }
 
   .card__medallion {
-    width: 3.25rem;
-    height: 3.25rem;
+    width: clamp(3.25rem, 12vw, 4rem);
+    height: clamp(3.25rem, 12vw, 4rem);
   }
 
   .card__medallion-img,
   .card__medallion-fallback {
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 100%;
+    height: 100%;
   }
 }
 
@@ -2260,5 +2253,362 @@ a {
 
   :where(a, button, summary, [tabindex]):focus-visible {
     outline: 2px solid Highlight;
+  }
+}
+
+/* ==========================================================================
+   TESTIMONIAL SECTION V2 — Premium Editorial Layout
+   ========================================================================== */
+
+/* --- Section background distinction --- */
+.section-band--testimonials {
+  background: linear-gradient(180deg, var(--color-cream) 0%, #f7f4ef 100%);
+}
+
+/* --- Header V2 --- */
+.testimonial-header-v2 {
+  text-align: center;
+  max-width: 42rem;
+  margin-inline: auto;
+  margin-bottom: var(--space-8);
+}
+
+.testimonial-header-v2__eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-sage-cta);
+  margin-bottom: var(--space-3);
+}
+
+.testimonial-header-v2__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: var(--leading-display);
+  color: var(--color-forest);
+  margin: 0 0 var(--space-4);
+}
+
+.testimonial-header-v2__accent {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #4A5643;
+}
+
+.testimonial-header-v2__sub {
+  font-family: var(--font-sans);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* --- Ornamental Divider V2 --- */
+.testimonial-divider-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-9);
+  color: var(--color-gold-mid);
+}
+
+.testimonial-divider-v2__line {
+  flex: 1;
+  max-width: 180px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-soft), transparent);
+}
+
+.testimonial-divider-v2__ornament {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+/* Scroll reveal for divider */
+.js-motion .testimonial-divider-v2__line {
+  transform: scaleX(0);
+  transition: transform var(--dur-slow) var(--ease-editorial);
+}
+
+.js-motion .testimonial-divider-v2__ornament {
+  opacity: 0;
+  transform: scale(0.8) rotate(-10deg);
+  transition:
+    opacity var(--dur-base) var(--ease-editorial),
+    transform var(--dur-slow) var(--ease-editorial);
+}
+
+.js-motion .testimonial-divider-v2.is-revealed .testimonial-divider-v2__line {
+  transform: scaleX(1);
+}
+
+.js-motion .testimonial-divider-v2.is-revealed .testimonial-divider-v2__ornament {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* --- Featured Testimonial (Hero Quote) --- */
+.testimonial-featured {
+  position: relative;
+  text-align: center;
+  max-width: 52rem;
+  margin-inline: auto;
+  margin-bottom: var(--space-10);
+  padding: var(--space-9) var(--space-8);
+}
+
+.testimonial-featured__mark {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(6rem, 12vw, 10rem);
+  line-height: 0.6;
+  color: var(--color-gold-soft);
+  opacity: 0.4;
+  position: absolute;
+  top: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.testimonial-featured__quote {
+  position: relative;
+  z-index: 1;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-forest);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.testimonial-featured__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-sage-cta);
+}
+
+.testimonial-featured__sep {
+  color: var(--color-gold-mid);
+}
+
+/* --- Secondary Testimonials Grid V2 --- */
+.testimonial-grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+}
+
+/* --- Testimonial Card V2 --- */
+.testimonial-card-v2 {
+  position: relative;
+  padding: var(--space-7) var(--space-6);
+  background: var(--color-white);
+  border: 1px solid rgb(196 169 132 / 0.22);
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 2px 8px rgb(48 55 47 / 0.03),
+    0 12px 28px -8px rgb(48 55 47 / 0.06);
+  transition:
+    transform var(--dur-base) var(--ease-editorial),
+    border-color var(--dur-base) var(--ease-editorial),
+    box-shadow var(--dur-base) var(--ease-editorial);
+}
+
+/* Left accent bar */
+.testimonial-card-v2__accent {
+  position: absolute;
+  top: var(--space-5);
+  left: 0;
+  width: 3px;
+  height: calc(100% - var(--space-5) * 2);
+  background: linear-gradient(180deg, var(--color-gold-mid), var(--color-sage));
+  border-radius: 0 2px 2px 0;
+  opacity: 0.4;
+  transition: opacity var(--dur-base) var(--ease-editorial);
+}
+
+.testimonial-card-v2__quote {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-4);
+  text-wrap: pretty;
+}
+
+.testimonial-card-v2__meta {
+  display: flex;
+  align-items: center;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgb(196 169 132 / 0.15);
+}
+
+.testimonial-card-v2__label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-sage-cta);
+}
+
+/* --- Hover Interactions V2 (fine pointer only) --- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .testimonial-grid-v2:has(.testimonial-card-v2:hover) .testimonial-card-v2:not(:hover) {
+    opacity: 0.75;
+    transform: scale(0.985);
+  }
+
+  .testimonial-card-v2:hover {
+    transform: translateY(-6px);
+    border-color: rgb(74 86 67 / 0.30);
+    box-shadow:
+      0 4px 14px rgb(48 55 47 / 0.05),
+      0 20px 44px -12px rgb(48 55 47 / 0.10);
+  }
+
+  .testimonial-card-v2:hover .testimonial-card-v2__accent {
+    opacity: 0.9;
+  }
+
+  .testimonial-featured:hover .testimonial-featured__mark {
+    opacity: 0.55;
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+/* --- Scroll Reveal V2 --- */
+.js-motion .testimonial-featured,
+.js-motion .testimonial-card-v2 {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-base) var(--ease-editorial),
+    transform var(--dur-base) var(--ease-editorial);
+}
+
+.js-motion .testimonial-featured.is-revealed,
+.js-motion .testimonial-card-v2.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--stagger-index, 0) * 120ms);
+}
+
+/* Preserve hover transitions after reveal */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .js-motion .testimonial-card-v2.is-revealed {
+    transition:
+      transform var(--dur-base) var(--ease-editorial),
+      border-color var(--dur-base) var(--ease-editorial),
+      box-shadow var(--dur-base) var(--ease-editorial),
+      opacity var(--dur-base) var(--ease-editorial);
+  }
+}
+
+/* --- Reduced Motion V2 --- */
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-divider-v2__line,
+  .testimonial-divider-v2__ornament,
+  .testimonial-featured,
+  .testimonial-featured__mark,
+  .testimonial-card-v2,
+  .testimonial-card-v2__accent {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .js-motion .testimonial-featured,
+  .js-motion .testimonial-card-v2 {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js-motion .testimonial-divider-v2__line {
+    transform: scaleX(1);
+  }
+
+  .js-motion .testimonial-divider-v2__ornament {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- High Contrast V2 --- */
+@media (forced-colors: active) {
+  .testimonial-card-v2 {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    background: Canvas;
+  }
+
+  .testimonial-card-v2__accent {
+    display: none;
+  }
+
+  .testimonial-divider-v2__line {
+    background: CanvasText;
+  }
+
+  .testimonial-divider-v2__ornament {
+    color: CanvasText;
+  }
+
+  .testimonial-featured__mark {
+    display: none;
+  }
+}
+
+/* --- Mobile V2 --- */
+@media (max-width: 768px) {
+  .testimonial-header-v2 {
+    margin-bottom: var(--space-6);
+  }
+
+  .testimonial-header-v2__title {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+  }
+
+  .testimonial-divider-v2 {
+    margin-bottom: var(--space-7);
+  }
+
+  .testimonial-featured {
+    padding: var(--space-7) var(--space-5);
+    margin-bottom: var(--space-8);
+  }
+
+  .testimonial-featured__quote {
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+  }
+
+  .testimonial-featured__mark {
+    font-size: 5rem;
+  }
+
+  .testimonial-grid-v2 {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .testimonial-card-v2 {
+    padding: var(--space-6) var(--space-5);
   }
 }

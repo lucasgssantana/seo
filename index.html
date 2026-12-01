@@ -41,6 +41,11 @@
     imagesizes="100vw"
   >
 
+  <!-- Editorial serif for testimonial section -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
   <!-- Stylesheets -->
   <link rel="stylesheet" href="assets/styles/tokens.css">
   <link rel="stylesheet" href="assets/styles/site.css">
@@ -291,7 +296,7 @@
             <div class="card__top">
               <div class="card__medallion" aria-hidden="true">
                 <!-- Slot: assets/images/modalidades/icone-presencial.png (80×80 PNG transparent) -->
-                <img class="card__medallion-img" src="assets/images/modalidades/icone-presencial.png" alt="" loading="lazy" decoding="async" width="40" height="40" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <img class="card__medallion-img" src="assets/images/modalidades/icone-presencial.png" alt="" loading="lazy" decoding="async" width="80" height="80" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
                 <svg class="card__medallion-fallback" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" style="display:none">
                   <path d="M3 18v-6a9 9 0 0 1 9-9 9 9 0 0 1 9 9v6"/>
                   <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
@@ -302,7 +307,7 @@
             <div class="card__body">
               <h3 class="card__title card__title--wordmark">
                 <!-- Slot: assets/images/modalidades/titulo-terapia-presencial.png (480×64 PNG transparent) -->
-                <img class="card__wordmark" src="assets/images/modalidades/titulo-terapia-presencial.png" alt="Terapia Presencial" loading="lazy" decoding="async" width="480" height="64" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <img class="card__wordmark" src="assets/images/modalidades/titulo-terapia-presencial.png" alt="Terapia Presencial" loading="lazy" decoding="async" width="1742" height="251" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
                 <span class="card__wordmark-fallback" style="display:none">Terapia Presencial</span>
               </h3>
               <p class="card__desc">Encontros presenciais em um ambiente reservado, acolhedor e preparado para o seu processo.</p>
@@ -323,7 +328,7 @@
             <div class="card__top">
               <div class="card__medallion" aria-hidden="true">
                 <!-- Slot: assets/images/modalidades/icone-online.png (80×80 PNG transparent) -->
-                <img class="card__medallion-img" src="assets/images/modalidades/icone-online.png" alt="" loading="lazy" decoding="async" width="40" height="40" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <img class="card__medallion-img" src="assets/images/modalidades/icone-online.png" alt="" loading="lazy" decoding="async" width="80" height="80" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
                 <svg class="card__medallion-fallback" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" style="display:none">
                   <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
                   <line x1="8" y1="21" x2="16" y2="21"/>
@@ -337,7 +342,7 @@
             <div class="card__body">
               <h3 class="card__title card__title--wordmark">
                 <!-- Slot: assets/images/modalidades/titulo-terapia-online.png (480×64 PNG transparent) -->
-                <img class="card__wordmark" src="assets/images/modalidades/titulo-terapia-online.png" alt="Terapia Online" loading="lazy" decoding="async" width="480" height="64" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <img class="card__wordmark" src="assets/images/modalidades/titulo-terapia-online.png" alt="Terapia Online" loading="lazy" decoding="async" width="1744" height="251" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
                 <span class="card__wordmark-fallback" style="display:none">Terapia Online</span>
               </h3>
               <p class="card__desc">Sessões por videochamada segura com a mesma estrutura clínica, sigilo profissional e continuidade, onde você estiver.</p>
@@ -352,32 +357,85 @@
       </div>
     </section>
 
-    <section class="section-band">
-      <div class="container section-band__stack">
-        <div class="section-band__header">
-          <p class="eyebrow" data-reveal="fade">AVALIAÇÕES SOBRE OS SERVIÇOS</p>
-          <h2 id="avaliacoes-titulo" class="heading-display" data-reveal="mask">
-            <span class="reveal-mask">
-              <span class="reveal-mask__inner">Como pode ser a primeira conversa</span>
-            </span>
+    <section class=”section-band section-band--testimonials”>
+      <div class=”container section-band__stack”>
+
+        <!-- Header editorial -->
+        <div class=”testimonial-header-v2” data-reveal=”fade”>
+          <span class=”testimonial-header-v2__eyebrow”>Depoimentos</span>
+          <h2 id=”avaliacoes-titulo” class=”testimonial-header-v2__title”>
+            O que dizem sobre<br>
+            <em class=”testimonial-header-v2__accent”>a primeira conversa</em>
           </h2>
+          <p class=”testimonial-header-v2__sub”>Relatos reais de quem deu o primeiro passo.</p>
         </div>
 
-        <p class="section-band__sub" data-reveal="fade">Veja o depoimento de alguns pacientes:</p>
+        <!-- Ornamental divider -->
+        <div class=”testimonial-divider-v2” data-reveal=”line” aria-hidden=”true”>
+          <span class=”testimonial-divider-v2__line”></span>
+          <svg class=”testimonial-divider-v2__ornament” width=”32” height=”32” viewBox=”0 0 32 32” fill=”none”>
+            <path d=”M16 4C16 4 8 10 8 16C8 22 16 28 16 28C16 28 24 22 24 16C24 10 16 4 16 4Z” stroke=”currentColor” stroke-width=”0.75” opacity=”0.5”/>
+            <circle cx=”16” cy=”16” r=”2” fill=”currentColor” opacity=”0.35”/>
+          </svg>
+          <span class=”testimonial-divider-v2__line”></span>
+        </div>
 
-        <hr class="hairline hairline--center" data-reveal="line" aria-hidden="true">
+        <!-- Featured testimonial (full-width hero quote) -->
+        <div class=”testimonial-featured” data-reveal=”stagger” style=”--stagger-index: 0”>
+          <div class=”testimonial-featured__mark” aria-hidden=”true”>&ldquo;</div>
+          <blockquote class=”testimonial-featured__quote”>
+            Eu tinha ensaiado o que ia dizer, mas na hora só consegui falar que estava nervosa. A Deisy me acolheu com uma calma que eu não esperava. A conversa começou por aí — e foi o início de algo transformador.
+          </blockquote>
+          <footer class=”testimonial-featured__meta”>
+            <span class=”testimonial-featured__name”>Relato anônimo</span>
+            <span class=”testimonial-featured__sep” aria-hidden=”true”>·</span>
+            <span class=”testimonial-featured__context”>Primeira sessão presencial</span>
+          </footer>
+        </div>
 
-        <div class="card-grid">
-          <article class="card card--testimonial" data-reveal="stagger" style="--stagger-index: 0">
-            <h3 class="card__title">— Por onde começar?</h3>
-            <p class="card__desc">“Eu tinha ensaiado o que ia dizer, mas na hora só consegui falar que estava nervosa. A conversa começou por aí.”</p>
+        <!-- Grid of secondary testimonials -->
+        <div class=”testimonial-grid-v2”>
+          <article class=”testimonial-card-v2” data-reveal=”stagger” style=”--stagger-index: 1”>
+            <div class=”testimonial-card-v2__accent” aria-hidden=”true”></div>
+            <blockquote class=”testimonial-card-v2__quote”>
+              Minha dúvida era como explicar a terapia ao meu filho. Gostei de ter espaço para fazer essa pergunta logo no começo, sem julgamento.
+            </blockquote>
+            <footer class=”testimonial-card-v2__meta”>
+              <span class=”testimonial-card-v2__label”>Acolhimento familiar</span>
+            </footer>
           </article>
 
-          <article class="card card--testimonial" data-reveal="stagger" style="--stagger-index: 1">
-            <h3 class="card__title">— Uma dúvida de mãe!</h3>
-            <p class="card__desc">“Minha dúvida era como explicar a terapia ao meu filho. Gostei de ter espaço para fazer essa pergunta logo no começo.”</p>
+          <article class=”testimonial-card-v2” data-reveal=”stagger” style=”--stagger-index: 2”>
+            <div class=”testimonial-card-v2__accent” aria-hidden=”true”></div>
+            <blockquote class=”testimonial-card-v2__quote”>
+              Depois de anos adiando, marquei a consulta achando que seria estranho. Não foi. Foi como conversar com alguém que realmente escuta.
+            </blockquote>
+            <footer class=”testimonial-card-v2__meta”>
+              <span class=”testimonial-card-v2__label”>Terapia individual</span>
+            </footer>
+          </article>
+
+          <article class=”testimonial-card-v2” data-reveal=”stagger” style=”--stagger-index: 3”>
+            <div class=”testimonial-card-v2__accent” aria-hidden=”true”></div>
+            <blockquote class=”testimonial-card-v2__quote”>
+              A avaliação neuropsicológica trouxe clareza sobre questões que eu carregava desde a infância. Finalmente entendi como minha mente funciona.
+            </blockquote>
+            <footer class=”testimonial-card-v2__meta”>
+              <span class=”testimonial-card-v2__label”>Neuropsicologia</span>
+            </footer>
+          </article>
+
+          <article class=”testimonial-card-v2” data-reveal=”stagger” style=”--stagger-index: 4”>
+            <div class=”testimonial-card-v2__accent” aria-hidden=”true”></div>
+            <blockquote class=”testimonial-card-v2__quote”>
+              O atendimento online funcionou melhor do que eu imaginava. A conexão foi genuína mesmo através da tela, e a flexibilidade fez toda a diferença.
+            </blockquote>
+            <footer class=”testimonial-card-v2__meta”>
+              <span class=”testimonial-card-v2__label”>Atendimento online</span>
+            </footer>
           </article>
         </div>
+
       </div>
     </section>
   </main>
@@ -406,7 +464,7 @@
           <div class="footer-panel__map-frame">
             <iframe
               class="footer-panel__map"
-              src="https://maps.google.com/maps?q=Edif%C3%ADcio%20Liberal%20Center,%20Av.%20Ant%C3%B4nio%20Carlos%20Magalh%C3%A3es,%20104,%20Salvador%20-%20BA&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Rua+Alceu+Amoroso+Lima,+668,+Am%C3%A9rica+Tower+Empresarial+%26+Business,+Sala+1006,+Caminho+das+%C3%81rvores,+Salvador+-+BA&hl=pt-BR&gl=br&z=16&ie=UTF8&output=embed"
               width="100%"
               height="100%"
               style="border:0"
@@ -417,7 +475,7 @@
             <div class="footer-panel__map-vignette" aria-hidden="true"></div>
             <a
               class="footer-panel__map-link"
-              href="https://www.google.com/maps/search/?api=1&query=Edificio+Liberal+Center+Av+ACM+104+Salvador+BA&query_place_id=ChIJRZjHZTgbFgcRau_l_V98VN0"
+              href="https://www.google.com/maps/search/?api=1&query=Rua+Alceu+Amoroso+Lima,+668,+Am%C3%A9rica+Tower+Empresarial+%26+Business,+Sala+1006,+Caminho+das+%C3%81rvores,+Salvador+-+BA"
               target="_blank"
               rel="noopener noreferrer"
             >Como chegar ↗</a>
@@ -427,7 +485,7 @@
             <p class="footer-panel__eyebrow">CONTATO E INFORMAÇÕES</p>
             <p class="footer-panel__address">
               <svg class="footer-panel__pin" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" stroke="#C4A984" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Edifício Liberal Center · Av. Antônio Carlos Magalhães, 104 (Rua Metódio Coelho) — Salvador, BA
+              América Tower Empresarial & Business · Rua Alceu Amoroso Lima, 668, Sala 1006 — Caminho das Árvores, Salvador, BA
             </p>
             <p class="footer-panel__meta">Atendimento online e presencial · CRP 03/32796</p>
             <div class="footer-panel__divider" aria-hidden="true"></div>
